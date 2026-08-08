@@ -1,0 +1,33 @@
+
+<section class="purelane pl-section" id="shop">
+<div class="pl-wrap">
+  <div class="pl-heading"><span class="pl-kicker">{{ section.settings.kicker }}</span><h2 class="pl-d2">{{ section.settings.heading }}</h2><div class="pl-rule"></div></div>
+  {% assign collection = section.settings.collection %}
+  <div class="pl-products">
+  {% if collection != blank %}
+    {% for product in collection.products limit: section.settings.products_to_show %}
+      <article class="pl-card">
+        <div class="pl-card-media">
+          {% if product.tags contains 'new' %}<span class="pl-pill">New</span>{% elsif product.tags contains 'top-rated' %}<span class="pl-pill">Top rated</span>{% else %}<span class="pl-pill">Best seller</span>{% endif %}
+          {% if product.featured_image %}{{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '(min-width: 900px) 25vw, 90vw', alt: product.title }}{% endif %}
+        </div>
+        <h3>{{ product.title }}</h3>
+        <div class="pl-rate">★ {{ product.metafields.reviews.rating.value | default: '4.8' }}{% if product.metafields.reviews.rating_count.value %} · {{ product.metafields.reviews.rating_count.value }} reviews{% endif %}</div>
+        <div class="pl-price"><strong>{{ product.price | money }}</strong>{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s><em>{{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}% off</em>{% endif %}</div>
+        {% if product.available %}<button class="pl-btn pl-ghost" type="button" data-pl-add="{{ product.selected_or_first_available_variant.id }}">Add to cart</button>{% else %}<button class="pl-btn pl-ghost" disabled>Sold out</button>{% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    <p style="color:rgba(236,230,247,.65)">Select a collection in the theme editor.</p>
+  {% endif %}
+  </div>
+</div>
+</section>
+{% schema %}
+{"name":"Purelane Shop","settings":[
+{"type":"text","id":"kicker","label":"Kicker","default":"Bestsellers"},
+{"type":"text","id":"heading","label":"Heading","default":"Loved by 30,000 homes"},
+{"type":"collection","id":"collection","label":"Product collection"},
+{"type":"range","id":"products_to_show","label":"Products to show","min":4,"max":12,"step":1,"default":8}
+],"presets":[{"name":"Purelane Shop"}]}
+{% endschema %}

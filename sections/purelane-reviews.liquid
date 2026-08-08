@@ -1,0 +1,27 @@
+
+<section class="purelane pl-section pl-reviews" id="reviews">
+<div class="pl-wrap">
+<div class="pl-heading"><span class="pl-kicker">{{ section.settings.kicker }}</span><h2 class="pl-d2">{{ section.settings.heading }}</h2><div class="pl-rule"></div><p class="pl-lede" style="margin:auto">★ {{ section.settings.rating }} from {{ section.settings.review_count }} reviews · Loved by {{ section.settings.homes }} homes</p></div>
+</div>
+<div class="pl-review-track">
+{% for repeat in (1..2) %}
+{% for block in section.blocks %}
+<article class="pl-review" {{ block.shopify_attributes }}><div class="pl-stars">★★★★★</div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.body }}</p><div class="pl-who">✓ <strong>{{ block.settings.name }}</strong> · {{ block.settings.product }}</div></article>
+{% endfor %}
+{% endfor %}
+</div>
+</section>
+{% schema %}
+{"name":"Purelane Reviews","max_blocks":10,"settings":[
+{"type":"text","id":"kicker","label":"Kicker","default":"That's what they said"},
+{"type":"text","id":"heading","label":"Heading","default":"Loved by real homes"},
+{"type":"text","id":"rating","label":"Rating","default":"4.8"},
+{"type":"text","id":"review_count","label":"Review count","default":"8,000+"},
+{"type":"text","id":"homes","label":"Homes","default":"12 lakh+"}
+],"blocks":[{"type":"review","name":"Review","settings":[
+{"type":"text","id":"title","label":"Title","default":"Works like a charm"},
+{"type":"textarea","id":"body","label":"Review","default":"Finally an eco option that cleans as well as the chemical detergent I used for years."},
+{"type":"text","id":"name","label":"Name","default":"Verified buyer"},
+{"type":"text","id":"product","label":"Product","default":"Laundry detergent"}
+]}],"presets":[{"name":"Purelane Reviews","blocks":[{"type":"review"},{"type":"review","settings":{"title":"Best dishwash ever","name":"Priya","product":"Dishwash gel"}},{"type":"review","settings":{"title":"Great product, great packaging","name":"Sunita","product":"Liquid handwash"}},{"type":"review","settings":{"title":"Dog friendly","name":"Rohit S.","product":"Floor cleaner"}}]}]}
+{% endschema %}

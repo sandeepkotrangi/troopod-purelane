@@ -1,0 +1,36 @@
+
+<section class="purelane pl-hero" id="pl-hero-{{ section.id }}">
+  <div class="pl-hero-grid">
+    <div class="pl-hero-copy">
+      <h1>{{ section.settings.heading | escape | newline_to_br }}</h1>
+      <div class="pl-rule"></div>
+      <p class="pl-lede">{{ section.settings.text }}</p>
+      <div class="pl-hero-actions">
+        {% if section.settings.primary_link != blank %}<a class="pl-btn pl-primary" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>{% endif %}
+        {% if section.settings.secondary_link != blank %}<a class="pl-btn pl-ghost" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>{% endif %}
+      </div>
+      <div class="pl-badges">
+        <span>Plant powered</span><span>Kids & pets safe</span><span>Zero harsh chem</span>
+      </div>
+    </div>
+    <div class="pl-hero-product">
+      {% assign product = section.settings.product %}
+      {% if product != blank and product.featured_image %}
+        {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', widths: '450,700,900', sizes: '(min-width: 900px) 45vw, 90vw', alt: product.title }}
+      {% else %}
+        <div style="padding:60px;text-align:center;color:rgba(236,230,247,.55)">Select a featured product in the theme editor.</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Purelane Hero","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Clean\nThat\nLasts"},
+{"type":"textarea","id":"text","label":"Description","default":"Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."},
+{"type":"text","id":"primary_label","label":"Primary label","default":"Shop now"},
+{"type":"url","id":"primary_link","label":"Primary link"},
+{"type":"text","id":"secondary_label","label":"Secondary label","default":"How it works"},
+{"type":"url","id":"secondary_link","label":"Secondary link"},
+{"type":"product","id":"product","label":"Hero product"}
+],"presets":[{"name":"Purelane Hero"}]}
+{% endschema %}

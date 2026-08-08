@@ -1,0 +1,31 @@
+
+<section class="purelane pl-section" id="bundles">
+<div class="pl-wrap">
+<div class="pl-panel" style="padding:28px;text-align:center;margin-bottom:16px"><span class="pl-kicker">Build your bundle</span><h2 class="pl-d2">One box. Every room.</h2><p class="pl-lede" style="margin:auto">Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way.</p></div>
+<div class="pl-bundles">
+{% for block in section.blocks %}
+<article class="pl-panel pl-tier {% if block.settings.featured %}best{% endif %}" {{ block.shopify_attributes }}>
+  <span class="pl-kicker">{{ block.settings.label }}</span>
+  {% if block.settings.image %}{{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', widths:'250,400,500', sizes:'(min-width:900px) 30vw, 90vw', alt:block.settings.label }}{% endif %}
+  <div class="qty">{{ block.settings.quantity }}<small>Products</small></div>
+  <div class="pl-price" style="justify-content:center"><strong>{{ block.settings.price }}</strong>{% if block.settings.compare_price != blank %}<s>{{ block.settings.compare_price }}</s>{% endif %}</div>
+  <ul>{% assign points=block.settings.points | newline_to_br | split:'<br />' %}{% for point in points %}<li>{{ point }}</li>{% endfor %}</ul>
+  <a class="pl-btn {% if block.settings.featured %}pl-primary{% else %}pl-ghost{% endif %}" href="{{ block.settings.link }}">{{ block.settings.button_label }}</a>
+</article>
+{% endfor %}
+</div>
+</div>
+</section>
+{% schema %}
+{"name":"Purelane Bundles","max_blocks":6,"blocks":[{"type":"bundle","name":"Bundle","settings":[
+{"type":"text","id":"label","label":"Label","default":"Starter"},
+{"type":"text","id":"quantity","label":"Quantity","default":"2"},
+{"type":"text","id":"price","label":"Price","default":"₹349"},
+{"type":"text","id":"compare_price","label":"Compare price","default":"₹598"},
+{"type":"textarea","id":"points","label":"Benefits (one per line)","default":"Pick any two products\nFree shipping across India"},
+{"type":"image_picker","id":"image","label":"Bundle image"},
+{"type":"checkbox","id":"featured","label":"Featured","default":false},
+{"type":"text","id":"button_label","label":"Button label","default":"Build this box"},
+{"type":"url","id":"link","label":"Button link"}
+]}],"presets":[{"name":"Purelane Bundles","blocks":[{"type":"bundle","settings":{"label":"Starter","quantity":"2","price":"₹349","compare_price":"₹598"}},{"type":"bundle","settings":{"label":"Most popular","quantity":"3","price":"₹499","compare_price":"₹897","featured":true}},{"type":"bundle","settings":{"label":"Whole home","quantity":"5","price":"₹799","compare_price":"₹1495"}}]}]}
+{% endschema %}
